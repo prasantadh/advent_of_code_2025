@@ -42,7 +42,7 @@ impl Solution for Part2 {
 
 fn read_input(filename: &str) -> Vec<Action> {
     fs::read_to_string(filename)
-        .expect(format!("Should have been able to read {} as input file", filename).as_str())
+        .unwrap_or_else(|_| panic!("Should have been able to read {} as input file", filename))
         .trim()
         .split("\n")
         .filter_map(|action| match action.trim().chars().nth(0) {

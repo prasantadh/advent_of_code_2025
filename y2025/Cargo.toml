@@ -1,0 +1,9 @@
+[package]
+name = "y2025"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+clap = { workspace = true }
+paste = { workspace = true }
+union-find = { workspace = true }

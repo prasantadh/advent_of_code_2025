@@ -1,9 +1,12 @@
-[package]
-name = "aoc"
+[workspace]
+resolver = "3"
+members = ["y2025", "y2026"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
+[workspace.dependencies]
 clap = { version = "4.5.53", features = ["derive"] }
 paste = "1.0.15"
 union-find = "0.4.3"

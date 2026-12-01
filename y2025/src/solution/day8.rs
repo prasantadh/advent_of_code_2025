@@ -50,9 +50,9 @@ impl Solution for Part2 {
         let mut distances = BinaryHeap::new();
         for i in 0..coords.len() {
             for j in i + 1..coords.len() {
-                let distance = (coords[i].0 as i64 - coords[j].0 as i64).pow(2)
-                    + (coords[i].1 as i64 - coords[j].1 as i64).pow(2)
-                    + (coords[i].2 as i64 - coords[j].2 as i64).pow(2);
+                let distance = coords[i].0.abs_diff(coords[j].0).pow(2)
+                    + coords[i].1.abs_diff(coords[j].1).pow(2)
+                    + coords[i].2.abs_diff(coords[j].2).pow(2);
                 distances.push((Reverse(distance), i, j));
             }
         }
