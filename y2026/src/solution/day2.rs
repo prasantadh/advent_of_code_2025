@@ -1,7 +1,7 @@
 use core::{convert::From, iter::Iterator};
 use std::{
     fs,
-    ops::{Index, IndexMut, Sub},
+    ops::{Index, IndexMut},
 };
 
 use crate::Solution;
@@ -41,14 +41,7 @@ enum Color {
     Blue,
     Green,
     Yellow,
-    Orange, /*
-            Red = 0,
-            Orange,
-            Yellow,
-            Green,
-            Blue,
-            Violet,
-                */
+    Orange,
 }
 
 impl From<&u8> for Color {
@@ -62,13 +55,6 @@ impl From<&u8> for Color {
             b'v' => Self::Violet,
             _ => unreachable!(),
         }
-    }
-}
-
-impl Sub for Color {
-    type Output = isize;
-    fn sub(self, rhs: Self) -> Self::Output {
-        (rhs as isize) - (self as isize)
     }
 }
 
@@ -93,8 +79,6 @@ fn rearrange(instruction: &str) -> i64 {
     for color in instruction.as_bytes().iter().map(Color::from) {
         counts[color] += 1;
     }
-    println!("{:?}", counts);
-    // ^ gave [150, 197, 0, 262, 115, 258]
     let mut answer = 0;
     let mut prev = 0;
     for (i, &count) in counts.0.iter().enumerate() {
